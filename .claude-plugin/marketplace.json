@@ -1,0 +1,11 @@
+{
+  "name": "ya-llm-wiki",
+  "owner": { "name": "alanclyeh" },
+  "plugins": [
+    {
+      "name": "ya-llm-wiki",
+      "source": "./",
+      "description": "Karpathy-style LLM Wiki for Obsidian vaults: init, ingest, query, lint, review and reading briefs (Traditional Chinese)."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "ya-llm-wiki",
+  "version": "0.1.0",
+  "description": "Karpathy-style LLM Wiki for Obsidian vaults: init, ingest, query, lint, review and reading briefs (Traditional Chinese).",
+  "author": { "name": "alanclyeh" },
+  "repository": "https://github.com/alanclyeh/ya-llm-wiki",
+  "license": "MIT",
+  "keywords": ["obsidian", "wiki", "knowledge-base", "llm-wiki", "karpathy"]
+}

@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+Icon?
+
+# Obsidian 個人工作狀態
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# iCloud 暫存檔
+*.icloud
