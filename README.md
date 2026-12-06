@@ -65,6 +65,22 @@
 
 收集來源可以用 Obsidian Web Clipper，儲存位置設成 `raw/clips`。
 
+## Backlog：wiki 的待辦清單
+
+`wiki/backlog.md` 是你和 Claude 共用的待辦清單，也是 wiki 裡唯一你可以手動編輯的頁面。內容以檔案為準。
+
+- **四個分區**：
+  - `## 下一步行動`：要做的事。
+  - `## 待決`：需要你決定的問題。
+  - `## 以後再說`：暫時不處理的事。
+  - `## 已完成`：做完的項目。
+- **每項一行**，例如 `- [ ] 事項（YYYY-MM-DD，出處：lint）`。完成時改成 `- [x]`，句尾加 `✓ YYYY-MM-DD` 和一句說明，不刪除。
+- **誰會寫進來**：
+  - `ingest` 遇到要你決定的衝突或疑問時，會加進「待決」。
+  - `lint` 發現內容判斷類的問題（矛盾、缺出處、過時）時，會加進「待決」。
+  - 你自己想追的主題、想補的來源，也可以直接寫進來。
+- **怎麼消化**：定期跑 `review`。Claude 會逐項檢查哪些已經解決、可以打勾，並建議新增項目。你同意後它才會改 backlog。
+
 ## 規則在哪裡改
 
 vault 根目錄的 `CLAUDE.md` 是 wiki 的 schema（結構、命名、frontmatter、各操作流程），skill 只在它之上加嚴流程。想調整規則就直接改你 vault 裡的 `CLAUDE.md` 和 `templates/`。Claude 修改這兩處前會先徵求你同意。
@@ -88,4 +104,6 @@ vault 根目錄的 `CLAUDE.md` 是 wiki 的 schema（結構、命名、frontmatt
 
 ## 致謝與授權
 
-概念來自 Andrej Karpathy 的 LLM Wiki。以 [MIT](LICENSE) 授權釋出。
+- 概念來自 Andrej Karpathy 的 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)。
+- skill 與 `check_evidence.py` 改編自 [Astro-Han/karpathy-llm-wiki](https://github.com/Astro-Han/karpathy-llm-wiki)（MIT）。
+- 以 [MIT](LICENSE) 授權釋出。
