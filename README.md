@@ -21,7 +21,7 @@
 
 ## 安裝
 
-### 方式一：plugin（建議）
+### 方式一：plugin
 
 在 Claude Code 中執行：
 

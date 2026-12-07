@@ -29,4 +29,33 @@ bash <repo>/skills/llm-wiki/scripts/brief_status.sh
 
 ## 公開前隱私檢查
 
-不要加入任何個人 vault 的 `raw/`、`wiki/`、`briefs/` 內容或 `.obsidian/` 設定。
+- 不要加入任何個人 vault 的 `raw/`、`wiki/`、`briefs/` 內容或 `.obsidian/` 設定。
+- commit、issue、release 不得包含本機路徑、個人 vault 名稱、個人 email。
+
+## 工作規範
+
+- 動工前，先與作者討論計畫。作者同意後，才修改檔案。
+- 給作者的回覆用繁體中文。請作者選擇時，用選單。
+- push 與發版前，必須取得作者同意。
+
+### git
+
+- commit 用這個 repo 的 local git 身分（GitHub noreply email）。不得用個人 email。
+- 只 `git add` 要提交的檔案。不得用 `git add -A`。
+- `HANDOFF.md` 是本機交接檔，內含個人路徑，不得 commit。
+
+### issue 與工作紀錄
+
+- 後續待辦開成 GitHub issue，一個 issue 一項工作。
+- issue 內文分「問題」與「要做」兩節。「要做」寫可以檢查的結果，用 checkbox。
+- 完成 issue 的 commit 必須寫 `Closes #<編號>`，讓 issue 自動關閉。
+- 每次交付後，開一個工作紀錄 issue，建立後即關閉。內容包含：術語、需求、決定、工作紀錄、驗證、後續 issue、待確認。範例見 #4。
+
+### 回報格式
+
+回報、issue、工作紀錄按 [ste-zht](https://github.com/dualface/ste-zht) 原則寫：
+
+- 首句寫狀態與完成範圍。
+- 狀態只用固定狀態詞：已完成、部分完成、未開始、進行中、已驗證、未驗證、失敗、跳過、阻塞、未確認。
+- 工作狀態與驗證狀態分開寫。驗證必須寫出檢查方法、結果與範圍。
+- 一句一事。不敘述過程。不用「可能」「大概」掩蓋不確定，改寫「未確認」與確認方法。
