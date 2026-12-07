@@ -16,8 +16,8 @@
 - `brief_status.sh`：列出 brief 快取狀態。
 - 回歸測試：`tests/run.sh`，fixture 在 `tests/fixture/`。
 
-### Known issues
+### Verified
 
-- 未驗證：用 `/plugin` 實際安裝後由 Claude 執行各子指令。見 [#5](https://github.com/alanclyeh/ya-llm-wiki/issues/5)。
+- 用 `/plugin` 安裝後，Claude 執行 `init`、`ingest`、`lint`、`brief` 都正常。見 [#5](https://github.com/alanclyeh/ya-llm-wiki/issues/5)。
 
 [0.1.0]: https://github.com/alanclyeh/ya-llm-wiki/releases/tag/v0.1.0
