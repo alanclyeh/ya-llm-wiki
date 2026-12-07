@@ -20,12 +20,15 @@
 
 ## 測試
 
-在 scratchpad 建一個假 vault（`raw/`、`wiki/`、一頁來源頁），在該目錄執行：
+修改 `scripts/` 後，必須在 repo 根目錄執行回歸測試，結果必須是 `PASS`：
 
 ```bash
-uv run <repo>/skills/llm-wiki/scripts/check_evidence.py .
-bash <repo>/skills/llm-wiki/scripts/brief_status.sh
+bash tests/run.sh
 ```
+
+- `tests/fixture/` 是假 vault，`tests/expected/` 是兩支腳本的預期輸出。
+- 輸出有意改變時，執行 `bash tests/run.sh --update`，再逐行檢查 `git diff tests/expected/`。
+- fixture brief 的 `brief-version: CURRENT` 代表與 `SKILL.md` 相同。`brief-version` 加 1 時，不必修改 fixture。
 
 ## 公開前隱私檢查
 

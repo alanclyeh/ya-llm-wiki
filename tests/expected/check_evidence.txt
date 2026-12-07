@@ -1,0 +1,24 @@
+# Evidence check
+
+## Fidelity suspects
+
+wiki/concepts/Grounding.md
+- 12.5%
+
+wiki/sources/來源 - Alpha.md
+- 9,999
+- This sentence is not in the raw file
+
+## Evidence errors
+
+wiki/concepts/Unbacked.md
+- cited source page not found: [[來源 - Missing]]
+- page has no raw evidence (no `raw:` field and no cited [[來源 - …]] page with one)
+
+## Unreferenced raw files
+- raw/clips/2026-11-20-beta.md
+- raw/docs/undated.md
+- raw/notes/orphan.md
+
+## Summary
+3 fidelity suspect(s), 2 evidence error(s), 3 unreferenced raw file(s)

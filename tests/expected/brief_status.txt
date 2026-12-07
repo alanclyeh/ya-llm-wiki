@@ -1,0 +1,5 @@
+已產生	febf8265994b	raw/clips/2026-12-01-alpha.md
+過期(skill 改版)	485c696e80c4	raw/clips/2026-11-20-beta.md
+未產生	82e8f33ef78d	raw/docs/undated.md
+未產生	1e3049efb714	raw/notes/skipped.md
+過期(raw 改過)	b14686feb8dd	raw/notes/orphan.md
