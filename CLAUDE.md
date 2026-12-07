@@ -46,10 +46,13 @@ bash <repo>/skills/llm-wiki/scripts/brief_status.sh
 
 ### issue 與工作紀錄
 
-- 後續待辦開成 GitHub issue，一個 issue 一項工作。
+- 工作 session 結束前，有需要交接的待辦時，自動執行以下動作，不必先問作者：
+  1. 為每項待辦開一個 GitHub issue，一個 issue 一項工作。
+  2. 開一個匯總 issue（工作紀錄），連結本次開的待辦 issue。匯總 issue 建立後即關閉。
+- 已有 issue 涵蓋的待辦，不得重複開。改在原 issue 留言補充。
 - issue 內文分「問題」與「要做」兩節。「要做」寫可以檢查的結果，用 checkbox。
 - 完成 issue 的 commit 必須寫 `Closes #<編號>`，讓 issue 自動關閉。
-- 每次交付後，開一個工作紀錄 issue，建立後即關閉。內容包含：術語、需求、決定、工作紀錄、驗證、後續 issue、待確認。範例見 #4。
+- 每次交付後，也必須開一個匯總 issue，建立後即關閉。匯總 issue 的內容包含：術語、需求、決定、工作紀錄、驗證、後續 issue、待確認。範例見 #4。
 
 ### 回報格式
 
