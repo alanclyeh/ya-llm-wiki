@@ -5,6 +5,10 @@
 wiki/concepts/Grounding.md
 - 12.5%
 
+wiki/concepts/Header quote.md
+- 2026-12-09
+- Updated: 2026-12-09
+
 wiki/sources/來源 - Alpha.md
 - 9,999
 - This sentence is not in the raw file
@@ -21,4 +25,4 @@ wiki/concepts/Unbacked.md
 - raw/notes/orphan.md
 
 ## Summary
-3 fidelity suspect(s), 2 evidence error(s), 3 unreferenced raw file(s)
+5 fidelity suspect(s), 2 evidence error(s), 3 unreferenced raw file(s)
