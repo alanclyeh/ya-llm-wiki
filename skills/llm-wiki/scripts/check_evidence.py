@@ -20,14 +20,15 @@ Report-only; never modifies files. Three sweeps:
 
 1. Fidelity — extract candidate literals (specific numbers, ISO dates,
    direct quotes) from each wiki article and verify that each candidate
-   appears verbatim in the body of the raw files linked by that
-   article's Raw field. Misses are listed as suspects. Derived values,
+   appears verbatim in the body of that article's raw files (its `raw:`,
+   or those of the source pages it cites). Misses are listed as suspects. Derived values,
    product names, and deliberate paraphrases will show up as suspects;
    judging them is the reader's job, not this script's.
-2. Evidence errors — articles that cannot be verified at all: a missing
-   Raw field on a non-archive article, Raw links that do not resolve,
-   or Raw links that escape raw/ (evidence must live in immutable raw/).
-3. Inventory — raw files that no article's Raw field references,
+2. Evidence errors — articles that cannot be verified at all: no raw
+   evidence on a non-archive article, a cited source page that does not
+   exist, raw paths that do not resolve, or raw paths that escape raw/
+   (evidence must live in immutable raw/).
+3. Inventory — raw files that no article references,
    excluding files whose ingest was logged as "no material".
 
 Coverage boundary (closed candidate set, frozen): candidates are
@@ -60,15 +61,12 @@ NUMBER_TOKEN_RE = re.compile(
 SUFFIX_RE = re.compile(r"[KMB%]$")
 DATE_RE = re.compile(r"\d{4}-\d{2}(?:-\d{2})?")
 QUOTE_RES = [re.compile(r'"([^"\n]*)"'), re.compile(r"“([^”\n]*)”")]
-METADATA_RE = re.compile(r"^>\s*(Sources?|Raw|Collected|Published|Updated|Archived):")
 STATUS_LINE_RE = re.compile(r"^>\s*\*\*Status:")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]*)\)")
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
-RAW_LINK_RE = re.compile(r"\(([^)]+\.md)[^)]*\)")
 NO_MATERIAL_HEADING_RE = re.compile(
     r"^## \[[^\]]*\]\s*ingest\s*\|\s*no material:\s*(\S+)", re.IGNORECASE
 )
-ARCHIVED_RE = re.compile(r"^>\s*Archived:")
 FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 FENCE_CLOSE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*$")
 WS_RE = re.compile(r"\s+")
@@ -117,13 +115,6 @@ def fm_field(fm: str, key: str) -> list[str]:
 
 
 @dataclass(frozen=True)
-class Document:
-    title: str | None
-    header: tuple[str, ...]
-    body: tuple[str, ...]
-
-
-@dataclass(frozen=True)
 class Candidate:
     kind: str
     value: str
@@ -146,59 +137,6 @@ def fence_opener(line: str) -> tuple[str, int] | None:
 def is_fence_closer(line: str, char: str, length: int) -> bool:
     m = FENCE_CLOSE_RE.match(line)
     return bool(m and m.group(1)[0] == char and len(m.group(1)) >= length)
-
-
-def parse_document(text: str) -> Document:
-    """Return the visible title, metadata header, and body.
-
-    The metadata header is only the contiguous blockquote immediately
-    after the first H1 outside a fence. A fence is a body boundary; its
-    removal must not promote a later blockquote into the header.
-    """
-    title = None
-    header = []
-    preamble = []
-    body = []
-    state = "before_title"
-    fence_char = None
-    fence_len = 0
-
-    for line in text.splitlines():
-        if fence_char:
-            if is_fence_closer(line, fence_char, fence_len):
-                fence_char = None
-            continue
-        opener = fence_opener(line)
-        if opener:
-            fence_char, fence_len = opener
-            if state == "after_title":
-                state = "body"
-            continue
-        if state == "before_title":
-            if line.startswith("# "):
-                title = line
-                state = "after_title"
-            else:
-                preamble.append(line)
-        elif state == "after_title":
-            if not line.strip():
-                continue
-            if line.strip().startswith(">"):
-                header.append(line)
-                state = "header"
-            else:
-                body.append(line)
-                state = "body"
-        elif state == "header":
-            if line.strip().startswith(">"):
-                header.append(line)
-            else:
-                body.append(line)
-                state = "body"
-        else:
-            body.append(line)
-
-    return Document(title, tuple(header), tuple(preamble + body))
 
 
 def strip_fences(text: str) -> str:
@@ -249,10 +187,7 @@ def extract_numeric_date_candidates(line: str) -> list[Candidate]:
 
 
 def extract_candidates(text: str) -> list[Candidate]:
-    document = parse_document(split_frontmatter(text)[1])
-    lines = ([document.title] if document.title else []) + [
-        line for line in document.header if not METADATA_RE.match(line.strip())
-    ] + list(document.body)
+    lines = strip_fences(split_frontmatter(text)[1]).splitlines()
     candidates: list[Candidate] = []
     skip_status_block = False
     blockquote: list[str] = []
@@ -318,11 +253,6 @@ def page_index(wiki_dir: Path) -> dict[str, Path]:
     return {p.stem: p for p in wiki_dir.rglob("*.md")}
 
 
-def raw_paths_of_source(source_page: Path, root: Path) -> list[str]:
-    fm, _ = split_frontmatter(source_page.read_text(encoding="utf-8"))
-    return fm_field(fm, "raw")
-
-
 def cited_source_pages(text: str) -> list[str]:
     """Names of [[來源 - …]] pages cited in frontmatter `sources:` or body."""
     names = []
@@ -346,7 +276,7 @@ def raw_links_of(article: Path, root: Path, pages: dict[str, Path]) -> tuple[lis
         if page is None:
             errors.append(f"cited source page not found: [[{name}]]")
             continue
-        for raw in raw_paths_of_source(page, root):
+        for raw in fm_field(split_frontmatter(page.read_text(encoding="utf-8"))[0], "raw"):
             if raw not in links:
                 links.append(raw)
     return links, errors

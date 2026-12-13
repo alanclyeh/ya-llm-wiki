@@ -35,11 +35,10 @@ argument-hint: "[init|ingest|query|research|lint|review|archive|brief] [來源�
 
 開始任何操作前，先讀 `CLAUDE.md`；建頁前讀 `templates/` 的對應範本。
 
-## 架構（摘要，細節見 CLAUDE.md）
+## 前置條件
 
-- `raw/`：依類型分 `docs/`、`notes/`、`clips/`、`assets/`。query、lint 時只讀；ingest 收尾時整理剛匯入的那篇 raw 檔（改名、frontmatter、補擷取，見下方 Post-Ingest）；其他整理只在使用者明確要求「整理 raw/」時才做（搬移、標籤、刪除、補擷取）。
-- `wiki/`：依類型分 `sources/`（每個來源一頁「來源 - 標題」）、`concepts/`、`entities/`、`guides/`，加上 `index.md`、`log.md`、`backlog.md`（待辦清單，使用者也可手動編輯）。
-- 連結一律 `[[頁名]]`；每頁有 YAML frontmatter；檔名即頁名，全 vault 唯一。
+架構（`raw/`、`wiki/` 分類、連結與 frontmatter）見 CLAUDE.md。
+
 - 不自動初始化：只有使用者下 `init` 才建立結構。其他子指令遇到 vault 根目錄缺 `CLAUDE.md`、`raw/` 或 `wiki/` 時，停下來告訴使用者可以先跑 `init`。
 
 ## Init（建立 vault）
@@ -103,10 +102,7 @@ New、Update、Disputed 可以組合；No material 是排他的。判定連同 C
 
 ### 5. Post-Ingest
 
-先照 CLAUDE.md ingest 第 5 步整理剛匯入的 raw 檔（只限該檔，不需先等確認）：
-1. **改名**：檔名不是 `YYYY-MM-DD-slug.md` 時改名，同步更新來源頁 `raw:` 與所有引用，grep 驗證沒有殘留舊路徑。
-2. **frontmatter**：在檔首新增或補上 `tags`、`ingested: YYYY-MM-DD`、`wiki: "[[來源 - …]]"`，正文不動。
-3. **補擷取**：漏掉的表格、圖片照 CLAUDE.md「補擷取」補回；無法補的保留標記並回報。
+先照 CLAUDE.md ingest 第 5 步整理剛匯入的 raw 檔（改名、frontmatter、補擷取）。
 
 再照 CLAUDE.md 更新 `wiki/index.md`（條列格式）並在 `wiki/log.md` 檔尾追加，額外加一行 Triage 判定與一行 raw 整理（`來源:` 寫改名後的路徑）：
 
